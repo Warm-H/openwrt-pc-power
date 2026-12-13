@@ -1,0 +1,26 @@
+# 小爱同学语音开关机 —— 配置模板
+# 用 cp xiaoai-power.conf.example /etc/xiaoai-power.conf 后按实际环境填写
+#
+# BEMFA_KEY    巴法云私钥（控制台 https://cloud.bemfa.com 获取，等同于控制密码）
+# BEMFA_TOPIC  控制主题名，小爱同学通过米家/巴法云绑定这个主题下发指令
+# STATUS_TOPIC 状态上报主题，用于在米家里显示电脑开/关机状态
+BEMFA_KEY="你的巴法云私钥"
+BEMFA_TOPIC="你的控制主题名"
+BEMFA_HOST="bemfa.com"
+BEMFA_PORT="9501"
+
+# 目标电脑
+PC_MAC="AA:BB:CC:DD:EE:FF"      # 网卡物理地址，WoL 靠它定位
+PC_IP="192.168.1.50"             # 电脑的固定 IP（务必在系统里设静态，或路由器做静态租约）
+PC_SSH_USER="你的Windows用户名"   # 需在管理员组，shutdown 才有权限
+LAN_IF="br-lan"                  # 路由器内网桥接口，一般不用改
+PC_SSH_KEY="/root/.ssh/id_ed25519"  # 路由器上用于免密登录电脑的私钥
+
+# 在线状态探测与上报
+STATUS_TOPIC="pcstatus001"       # 建议改成自己的独立主题名
+PC_SSH_PORT="22"
+PROBE_INTERVAL="30"              # 探测间隔（秒）
+WECHAT_NOTIFY="1"                # 1=状态变化时推微信
+NOTIFY_OFF_ONLY="0"              # 1=只在关机时推送
+SSH_TIMEOUT="12"                 # 关机指令的 SSH 超时（秒）
+PC_SSH_USER_LINUX="你的Linux用户名" # 双系统时用；单 Windows 可留空

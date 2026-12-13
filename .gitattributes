@@ -1,0 +1,11 @@
+# 默认按文本处理，统一 LF（Linux/路由器脚本必须 LF）
+* text=auto eol=lf
+
+# Windows 原生脚本保持 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# 路由器上的 shell 脚本必须 LF，否则会报 \r: not found
+*.sh text eol=lf
+router/init.d/* text eol=lf
